@@ -7,7 +7,9 @@ use App\Models\Experience;
 use App\Models\Profile;
 use App\Models\Project;
 use App\Models\Skill;
+use Illuminate\Support\Facades\Http;
 use Illuminate\View\View;
+use Throwable;
 
 class PortfolioController extends Controller
 {
@@ -21,6 +23,25 @@ class PortfolioController extends Controller
         $metodologi = Skill::query()->category('metodologi')->ordered()->get();
         $pengalaman = Experience::query()->ordered()->get();
 
+        $suhu = null;
+        $kecepatanAngin = null;
+
+        try {
+            $res = Http::timeout(5)->get('https://api.open-meteo.com/v1/forecast', [
+                'latitude' => -6.21,
+                'longitude' => 106.85,
+                'current' => 'temperature_2m,wind_speed_10m',
+            ]);
+
+            if ($res->successful()) {
+                $suhu = $res->json('current.temperature_2m');
+                $kecepatanAngin = $res->json('current.wind_speed_10m');
+            }
+        } catch (Throwable) {
+            $suhu = null;
+            $kecepatanAngin = null;
+        }
+
         return view('portfolio.home', [
             'pribadi' => $pribadi,
             'portofolio' => $portofolio,
@@ -29,6 +50,8 @@ class PortfolioController extends Controller
             'spesialisasi' => $spesialisasi,
             'metodologi' => $metodologi,
             'pengalaman' => $pengalaman,
+            'suhu' => $suhu,
+            'kecepatanAngin' => $kecepatanAngin,
         ]);
     }
 

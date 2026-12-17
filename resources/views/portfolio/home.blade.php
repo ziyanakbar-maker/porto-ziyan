@@ -3,6 +3,26 @@
 @section('title', $pribadi->nama . ' — Portofolio & Roster #08')
 
 @section('content')
+    {{-- Banner Cuaca Open-Meteo (Unit 1 Langkah 1.4) --}}
+    @if ($suhu !== null)
+        <div class="p-3.5 rounded-xl bg-sharks-teal/10 border border-sharks-teal/35 text-chalk-white flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-mono">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-sharks-teal animate-pulse"></span>
+                <span>Cuaca Jakarta saat ini: <strong class="text-sharks-teal">{{ $suhu }} &deg;C</strong></span>
+                @if ($kecepatanAngin !== null)
+                    <span class="text-court-muted">&bull;</span>
+                    <span class="text-court-slate">Angin {{ $kecepatanAngin }} km/j</span>
+                @endif
+            </div>
+            <span class="text-[11px] text-court-muted">Open-Meteo API</span>
+        </div>
+    @else
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-court-slate flex items-center justify-between gap-2 text-xs font-mono">
+            <span>Info Cuaca Jakarta: Data cuaca sementara tidak tersedia (mode fallback).</span>
+            <span class="text-[11px] text-court-muted">Open-Meteo API</span>
+        </div>
+    @endif
+
     {{-- 1. HERO: PLAYER SCOUTING & INTRO --}}
     <section id="beranda" class="pt-4 sm:pt-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

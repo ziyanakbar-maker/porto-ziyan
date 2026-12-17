@@ -1,0 +1,251 @@
+{
+  "info": {
+    "_postman_id": "a9c4b8e1-7f3a-4b2c-9d1e-125103088001",
+    "name": "porto-ziyan-api",
+    "description": "Postman Collection Praktikum Pertemuan 12 (API Pihak Ketiga & REST API Eloquent) pada proyek porto-ziyan.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Unit 1 - API Pihak Ketiga",
+      "item": [
+        {
+          "name": "GET Wilayah - Daftar Provinsi (emsifa)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://emsifa.github.io/api-wilayah-indonesia/api/provinces.json",
+              "protocol": "https",
+              "host": ["emsifa", "github", "io"],
+              "path": ["api-wilayah-indonesia", "api", "provinces.json"]
+            }
+          }
+        },
+        {
+          "name": "GET Wilayah - Daftar Kota Aceh (emsifa)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://emsifa.github.io/api-wilayah-indonesia/api/regencies/11.json",
+              "protocol": "https",
+              "host": ["emsifa", "github", "io"],
+              "path": ["api-wilayah-indonesia", "api", "regencies", "11.json"]
+            }
+          }
+        },
+        {
+          "name": "GET Cuaca Jakarta (Open-Meteo)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.open-meteo.com/v1/forecast?latitude=-6.21&longitude=106.85&current=temperature_2m,wind_speed_10m",
+              "protocol": "https",
+              "host": ["api", "open-meteo", "com"],
+              "path": ["v1", "forecast"],
+              "query": [
+                { "key": "latitude", "value": "-6.21" },
+                { "key": "longitude", "value": "106.85" },
+                { "key": "current", "value": "temperature_2m,wind_speed_10m" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Proxy Kota Lokal (/pesan/kota/36)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pesan/kota/36",
+              "host": ["{{baseUrl}}"],
+              "path": ["pesan", "kota", "36"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unit 2 & 3 - REST API Projects",
+      "item": [
+        {
+          "name": "1. GET /api/projects (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            }
+          }
+        },
+        {
+          "name": "2. GET /api/projects/1 (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "1"]
+            }
+          }
+        },
+        {
+          "name": "3. GET /api/projects/9999 (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/9999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "9999"]
+            }
+          }
+        },
+        {
+          "name": "4. POST /api/projects - Valid Body (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Tumbler Paramadina Tracker\",\n  \"kategori\": \"IoT & Web App\",\n  \"deskripsi\": \"Aplikasi monitoring stok souvenir Paramadina berbasis REST API.\",\n  \"peran\": \"Fullstack Developer\",\n  \"status\": \"Aktif\",\n  \"tahun\": \"2026\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            }
+          }
+        },
+        {
+          "name": "5. POST /api/projects - Invalid Body (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"\",\n  \"kategori\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"]
+            }
+          }
+        },
+        {
+          "name": "6. PUT /api/projects/1 (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Produksi\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "1"]
+            }
+          }
+        },
+        {
+          "name": "7. DELETE /api/projects/{id} (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/4",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "4"]
+            }
+          }
+        },
+        {
+          "name": "8. GET /api/projects?search=SHARKS (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects?search=SHARKS",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects"],
+              "query": [
+                { "key": "search", "value": "SHARKS" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tantangan Opsional - REST API Skills",
+      "item": [
+        {
+          "name": "GET /api/skills",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/skills",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "skills"]
+            }
+          }
+        },
+        {
+          "name": "GET /api/skills?search=Laravel",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/skills?search=Laravel",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "skills"],
+              "query": [
+                { "key": "search", "value": "Laravel" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

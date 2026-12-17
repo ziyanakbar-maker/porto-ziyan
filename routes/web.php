@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\AdminProfileController;
 use App\Http\Controllers\Admin\AdminProjectController;
 use App\Http\Controllers\Admin\AdminSkillController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\PesananController;
 use App\Http\Controllers\PortfolioController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,6 +17,8 @@ Route::get('/', [PortfolioController::class, 'home'])->name('home');
 Route::get('/proyek', [PortfolioController::class, 'projects'])->name('projects.index');
 Route::get('/kontak', [ContactController::class, 'create'])->name('contact.create');
 Route::post('/kontak', [ContactController::class, 'store'])->name('contact.store');
+Route::get('/pesan', [PesananController::class, 'create'])->name('pesan.create');
+Route::get('/pesan/kota/{id}', [PesananController::class, 'kota'])->name('pesan.kota');
 
 Route::redirect('/index.php', '/');
 Route::redirect('/proyek.php', '/proyek');

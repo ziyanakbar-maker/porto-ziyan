@@ -77,6 +77,10 @@
                    class="px-3 py-1.5 rounded-lg transition-colors {{ request()->routeIs('projects.*') ? 'bg-court-orange text-arena-navy font-bold' : 'text-court-slate hover:text-chalk-white hover:bg-white/5' }}">
                     Proyek
                 </a>
+                <a href="{{ route('pesan.create') }}"
+                   class="px-3 py-1.5 rounded-lg transition-colors {{ request()->routeIs('pesan.*') ? 'bg-court-orange text-arena-navy font-bold' : 'text-court-slate hover:text-chalk-white hover:bg-white/5' }}">
+                    Pesan
+                </a>
                 <a href="{{ route('contact.create') }}"
                    class="px-3 py-1.5 rounded-lg transition-colors {{ request()->routeIs('contact.*') ? 'bg-court-orange text-arena-navy font-bold' : 'text-court-slate hover:text-chalk-white hover:bg-white/5' }}">
                     Kontak
